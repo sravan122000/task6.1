@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+      }
+      body {
+        background-color: rgb(24, 24, 24);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .page {
+        height: 100vh;
+        width: 80%;
+      }
+      main {
+        width: 100%;
+        height: 90%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 50px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        height: 10%;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        background-color: rgb(24, 24, 24);
+      }
+      .part {
+        height: 10%;
+        width: 80%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        color: white;
+        background-color: rgb(24, 24, 24);
+      }
+      .logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
+      }
+      .logo img {
+        height: 50px;
+        width: 50px;
+      }
+      .Tech {
+        font-weight: bold;
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+      }
+      .logo p {
+        font-size: 18px;
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+      }
+      menu {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+      menu button {
+        background: transparent;
+        border: none;
+        color: white;
+        cursor: pointer;
+      }
+      menu .contact {
+        color: rgb(7, 68, 158);
+      }
+      menu select {
+        background: transparent;
+        border: none;
+        color: white;
+        cursor: pointer;
+      }
+      .start {
+        height: 30px;
+        border-radius: 20px;
+        background-color: white;
+        color: black;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        cursor: pointer;
+      }
+      .left {
+        width: 60%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 0;
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+      }
+
+      .text p {
+        font-size: 50px;
+        color: white;
+      }
+      .contact {
+        font-weight: 100;
+        color: rgb(194, 192, 192);
+      }
+      .text h6 {
+        color: rgb(194, 192, 192);
+      }
+      .location {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 100px;
+        color: white;
+        margin-left: 0px;
+      }
+      .location p {
+        font-size: 15px;
+        color: rgb(194, 192, 192);
+      }
+      a {
+        color: rgb(7, 68, 158);
+      }
+      .right {
+        background-color: black;
+        display: inline-block;
+        vertical-align: middle;
+        width: 100%;
+        height: 60%;
+        border-radius: 30px;
+        margin-top: 50px;
+        padding: 30px;
+      }
+      .name {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 15px;
+        color: white;
+      }
+      .number {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        color: white;
+        gap: 10px;
+      }
+      .right input,
+      textarea {
+        width: 100%;
+        height: 40px;
+        background-color: transparent;
+        border: none;
+        color: white;
+        border-bottom: 1px solid rgb(74, 73, 73);
+      }
+      input:focus,
+      textarea:focus {
+        outline: none;
+      }
+      .star {
+        color: red;
+      }
+      .send {
+        background-color: rgb(53, 104, 225);
+        border: none;
+        width: 150px;
+        border-radius: 20px;
+        padding: 10px;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .name input {
+        margin-bottom: 10px;
+      }
+      .number textarea {
+        margin-bottom: 20px;
+        height: 100px;
+      }
+      .page2 {
+        height: 90vh;
+        background-color: white;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        height: 40%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+      }
+      .shipping,
+      .return,
+      .follow {
+        width: 40%;
+        height: 100%;
+        border: 1px solid rgb(225, 224, 224);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+      }
+      span {
+        font-size: 20px;
+        font-weight: bold;
+      }
+      .txt {
+        width: 200px;
+        font-size: 15px;
+        color: gray;
+      }
+      .truck {
+        width: 60px;
+        height: 60px;
+        text-decoration: none;
+        background-color: transparent;
+        color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 35px;
+      }
+      .icons {
+        width: 100px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none;
+        background-color: transparent;
+      }
+      .icons a {
+        color: black;
+        font-size: 25px;
+      }
+      .learn {
+        color: black;
+        font-weight: bold;
+      }
+      .like {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-radius: 50%;
+        box-shadow: 0 0 10px 0;
+        position: fixed;
+        bottom: 50px;
+        left: 20px;
+        background-color: white;
+      }
+      .like a {
+        color: black;
+        font-size: 30px;
+      }
+      .bottom {
+        height: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+      }
+      .address,
+      .store,
+      .help,
+      .story {
+        width: 20%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+      }
+      .bottom p {
+        font-size: 15px;
+        color: gray;
+      }
+      .bottom span {
+        font-size: 20px;
+        font-weight: bold;
+      }
+      .email-adrs {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .email-adrs input {
+        width: 80%;
+        height: 30px;
+        border: 1px solid rgb(195, 192, 192);
+        box-shadow: 0 2px 10px rgb(210, 209, 209);
+      }
+      .email-adrs a {
+        background-color: black;
+        height: 100%;
+        width: 15%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        color: white;
+        box-shadow: 0 2px 10px rgb(210, 209, 209);
+      }
+      .us {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .group {
+        width: 100%;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .group a {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgb(201, 199, 199);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        color: black;
+      }
+      .gethelp {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .links {
+        display: flex;
+        width: 100%;
+        gap: 20px;
+      }
+      .column1,
+      .column2 {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .column1 a,
+      .column2 a {
+        text-decoration: none;
+        color: gray;
+        font-size: x-small;
+      }
+      .pay {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+      .pay img {
+        width: 35px;
+      }
+      .story a {
+        text-decoration: none;
+        color: black;
+      }
+      .converse {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .cookie {
+        width: 100%;
+        height: 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 -2px 10px rgb(182, 181, 181);
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+        background-color: white;
+      }
+      .cookie p {
+        font-size: small;
+      }
+      .cookie a {
+        color: black;
+        width:px;
+        margin-right: 50px;
+      }
+      .accept {
+        height: 30px;
+        background-color: black;
+        color: white;
+      }
+      .close{
+        
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="part">
+        <div class="logo">
+          <img
+            src="icon.ico"
+            alt=""
+            stytle="vertical align:right"
+            width="100"
+            height="100"
+          />
+          <p>ideen</p>
+          <h3 class="Tech">Tech</h3>
+        </div>
+        <menu>
+          <select name="About" id="about">
+            <option value="">About</option>
+          </select>
+          <select name="About" id="about">
+            <option value="">service</option>
+          </select>
+          <button class="btn">Portfolio</button>
+          <select name="About" id="about">
+            <option value="">Insights</option>
+          </select>
+          <button class="btn">Career</button>
+          <a href="#"><button class="contact">Contact</button></a>
+        </menu>
+        <button class="start">
+          Start Project
+          <h2>↗</h2>
+        </button>
+      </div>
+    </header>
+    <div class="page">
+      <main>
+        <div class="left">
+          <div class="contact"><h5>•Contact Us</h5></div>
+          <div class="text">
+            <p>Let's make your brand brilliant</p>
+            <h6>
+              if you would like to work with us or just want to get in touch,
+              we'd love to hear from you!
+            </h6>
+          </div>
+          <div class="location">
+            <section class="section1">
+              <h3>Location</h3>
+              <br />
+              <p>Ernakulam,kerala,india</p>
+            </section>
+            <section class="section2">
+              <h3>Email</h3>
+              <br />
+              <p>info@ideenkreisetech.com</p>
+            </section>
+          </div>
+          <a href="#">+91 9961942022</a>
+        </div>
+        <div class="right">
+          <div class="name">
+            <div class="fullname">
+              <label>Full Name</label>
+              <span class="star">*</span>
+              <input type="text" required />
+            </div>
+            <div class="email">
+              <label>Email</label>
+              <span class="star">*</span>
+              <input type="email" required />
+            </div>
+          </div>
+          <div class="number">
+            <div class="mobile">
+              <label>Mobile Number</label>
+              <span class="star">*</span>
+              <input type="tel" required />
+            </div>
+            <div class="textarea">
+              <label>Your Requirement</label>
+              <span class="star">*</span>
+              <textarea rows="5" required></textarea>
+            </div>
+          </div>
+          <button class="send">
+            Send
+            <h3>↗</h3>
+          </button>
+        </div>
+      </main>
+    </div>
+    <div class="page2">
+      <div class="like">
+        <a href=""><i class="fa-solid fa-comment"></i></a>
+      </div>
+      <div class="top">
+        <div class="shipping">
+          <a href="" class="truck"><i class="fa-solid fa-truck-fast"></i></a>
+          <span>Fast,Free Shipping</span>
+          <p class="txt">
+            Sign up for Converse in account and get free shipping on every
+            order.
+          </p>
+          <a href="#" class="learn">Learn More</a>
+        </div>
+        <div class="return">
+          <a href="" class="truck"
+            ><i class="fa-solid fa-arrow-rotate-left"></i
+          ></a>
+          <span>Worry-Free Returns</span>
+          <p class="txt">
+            Not happy Return your purchase for free within 7days.
+          </p>
+          <a href="#" class="learn">Learn More</a>
+        </div>
+        <div class="follow">
+          <div class="icons">
+            <a href=""><i class="fa-brands fa-facebook-f"></i></a>
+            <a href=""><i class="fa-brands fa-instagram"></i></a>
+            <a href=""><i class="fa-brands fa-twitter"></i></a>
+          </div>
+          <span>Follow Us</span>
+          <p class="txt">
+            Keep up with the latest converse news on our social channels.
+          </p>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="address">
+          <div>
+            <span> Never Miss a Beat</span>
+            <p>
+              Be the first to hear about product launches colloborations and
+              more when you sign up for our emails.
+            </p>
+          </div>
+          <div class="email-adrs">
+            <input
+              type="email"
+              name=""
+              id=""
+              placeholder="Enter your email address"
+            />
+            <a href="#"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="store">
+          <div class="us">
+            <span> Find a store </span>
+            <span> Follow Us: </span>
+          </div>
+          <div class="group">
+            <a href=""><i class="fa-brands fa-facebook-f"></i></a>
+            <a href=""><i class="fa-brands fa-instagram"></i></a>
+            <a href=""><i class="fa-brands fa-twitter"></i></a>
+            <a href=""><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="help">
+          <div class="gethelp">
+            <span>Get Help</span>
+            <div class="links">
+              <div class="column1">
+                <a href="">FAQs</a>
+                <a href="">Shipping & Delivery</a>
+                <a href="">Payments</a>
+                <a href="">Size Guide</a>
+                <a href="">Student Discount</a>
+              </div>
+              <div class="column2">
+                <a href="">Order Status</a>
+                <a href="">Return & Refunds</a>
+                <a href="">Contact Us</a>
+                <a href="">Find a Store</a>
+              </div>
+            </div>
+          </div>
+          <div class="pay">
+            <img src="VISA-Logo-2006.png" alt="" />
+            <img src="Mastercard-logo.svg.png" alt="" />
+            <img src="RuPay.svg.webp" alt="" />
+            <img src="american.png" alt="" />
+            <img src="UPI-Logo-vector.svg.webp" alt="" />
+          </div>
+        </div>
+        <div class="story">
+          <div class="converse">
+            <span><a href="">About Converse</a></span>
+            <p>Our Story</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cookie">
+      <p>
+        We use cookies to make your experience better.To comply with new
+        e-privacy policy directive. we need to ask for tour consent to set the
+        cookies <a href="#">Privacy Policy </a>
+      </p>
+      <button class="accept">ACCEPT ALL COOKIES</button>
+      <a href="#" class="close"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+  </body>
+</html>
